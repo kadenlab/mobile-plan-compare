@@ -857,9 +857,12 @@
     <footer>
       料金は税込の月額目安です。機種代、事務手数料、キャンペーン、家族回線数、固定回線契約、カード種別、速度制限などで実際の請求額は変わります。データは公式ページをもとにした簡易比較です:
       <a href="https://www.docomo.ne.jp/charge/docomo_max/" target="_blank" rel="noreferrer">ドコモ MAX</a>,
+      <a href="https://www.docomo.ne.jp/charge/docomo_poikatsu_max/" target="_blank" rel="noreferrer">ドコモ ポイ活 MAX</a>,
+      <a href="https://www.docomo.ne.jp/charge/docomo_poikatsu_20/" target="_blank" rel="noreferrer">ドコモ ポイ活 20</a>,
       <a href="https://www.docomo.ne.jp/charge/docomo_mini/" target="_blank" rel="noreferrer">ドコモ mini</a>,
       <a href="https://ahamo.com/plan/index.html" target="_blank" rel="noreferrer">ahamo</a>,
       <a href="https://www.au.com/mobile/charge/smartphone/plan/auvaluelink/" target="_blank" rel="noreferrer">auバリューリンクプラン</a>,
+      <a href="https://www.au.com/mobile/charge/smartphone/plan/auvaluelink-moneyact2/" target="_blank" rel="noreferrer">auマネ活プラン</a>,
       <a href="https://povo.jp/simulator/" target="_blank" rel="noreferrer">povo</a>,
       <a href="https://www.uqwimax.jp/mobile/plan/tokutoku2/" target="_blank" rel="noreferrer">UQ mobile</a>,
       <a href="https://www.softbank.jp/mobile/price_plan/" target="_blank" rel="noreferrer">ソフトバンク</a>,
@@ -872,6 +875,7 @@
       <a href="https://www.docomo.ne.jp/internet/hikari/charge/" target="_blank" rel="noreferrer">ドコモ光</a>,
       <a href="https://www.au.com/internet/auhikari_1g/charge/zuttogigatoku/" target="_blank" rel="noreferrer">auひかり</a>,
       <a href="https://www.softbank.jp/support/faq/view/14908" target="_blank" rel="noreferrer">SoftBank 光</a>,
+      <a href="https://www.softbank.jp/internet/sbhikariplus/" target="_blank" rel="noreferrer">SoftBank 光＋</a>,
       <a href="https://www.docomo.ne.jp/home_5g/charge/" target="_blank" rel="noreferrer">home 5G</a>,
       <a href="https://www.uqwimax.jp/wimax/plan/gigahodai_plus_s/" target="_blank" rel="noreferrer">UQ WiMAX</a>,
       <a href="https://www.nuro.jp/hikari/price/" target="_blank" rel="noreferrer">NURO 光</a>。
@@ -894,6 +898,34 @@
         discounts: { family: 1210, internet: 1210, electric: 110, card: 550 },
         note: "段階制。1GB以下は5,698円、1〜3GBは6,798円。",
         source: "https://www.docomo.ne.jp/charge/docomo_max/"
+      },
+      {
+        carrier: "docomo",
+        brand: "ドコモ",
+        name: "ドコモ ポイ活 MAX",
+        data: Infinity,
+        dataLabel: "無制限",
+        base: 11748,
+        callIncluded: "従量制",
+        callFive: 880,
+        callUnlimited: 1980,
+        discounts: { family: 1210, internet: 1210, electric: 110, cardFree: 220, cardPaid: 550 },
+        note: "d払い/dカード利用でdポイント還元。最大還元込みの実質目安は2,948円〜。",
+        source: "https://www.docomo.ne.jp/charge/docomo_poikatsu_max/"
+      },
+      {
+        carrier: "docomo",
+        brand: "ドコモ",
+        name: "ドコモ ポイ活 20",
+        data: Infinity,
+        dataLabel: "20GB〜無制限",
+        base: 7898,
+        callIncluded: "従量制",
+        callFive: 880,
+        callUnlimited: 1980,
+        discounts: { family: 1210, internet: 1210, electric: 110, cardFree: 220, cardPaid: 550 },
+        note: "20GBまで7,898円、20GB超は9,570円。最大還元込みの実質目安は2,068円〜。",
+        source: "https://www.docomo.ne.jp/charge/docomo_poikatsu_20/"
       },
       {
         carrier: "docomo",
@@ -950,6 +982,20 @@
         discounts: { family: 1210, internet: 1100, card: 220 },
         note: "200GB超は最大5Mbps制限。テザリング等は60GBまで。",
         source: "https://www.au.com/mobile/charge/smartphone/plan/auvaluelink/"
+      },
+      {
+        carrier: "au",
+        brand: "au",
+        name: "auバリューリンク マネ活2",
+        data: Infinity,
+        dataLabel: "使い放題",
+        base: 9328,
+        callIncluded: "従量制",
+        callFive: 880,
+        callUnlimited: 1980,
+        discounts: { internet: 1100 },
+        note: "au PAY/auじぶん銀行などの条件達成で最大4,700円相当還元。テザリング等は60GBまで。",
+        source: "https://www.au.com/mobile/charge/smartphone/plan/auvaluelink-moneyact2/"
       },
       {
         carrier: "au",
@@ -1279,6 +1325,40 @@
       },
       {
         carrier: "softbank",
+        type: "tenG",
+        name: "SoftBank 光＋ 10ギガ",
+        house: 6930,
+        mansion: 6930,
+        speed: "最大10Gbps",
+        construction: "工事あり",
+        match: "SoftBank / Y!mobile",
+        setDiscount: "おうち割 光セット / PayPayカード割(B)",
+        requiredOption: "ホームゲートウェイ(S)込み",
+        optionCost: 0,
+        cardFreeDiscount: 330,
+        cardPaidDiscount: 550,
+        note: "2026年6月1日開始。一部エリアの戸建て向けから提供、PayPayカード支払いで割引。",
+        source: "https://www.softbank.jp/internet/sbhikariplus/"
+      },
+      {
+        carrier: "softbank",
+        type: "fiber",
+        name: "SoftBank 光＋ 2.5ギガ/1ギガ",
+        house: 6050,
+        mansion: 6050,
+        speed: "最大2.5Gbps / 1Gbps",
+        construction: "工事あり",
+        match: "SoftBank / Y!mobile",
+        setDiscount: "おうち割 光セット / PayPayカード割(B)",
+        requiredOption: "2.5GはHG(S)、1Gは光BBユニット込み",
+        optionCost: 0,
+        cardFreeDiscount: 330,
+        cardPaidDiscount: 550,
+        note: "2026年6月1日開始。一部エリアの戸建て向け。2.5ギガが新設。",
+        source: "https://www.softbank.jp/internet/sbhikariplus/"
+      },
+      {
+        carrier: "softbank",
         type: "router",
         name: "SoftBank Air",
         house: 5368,
@@ -1513,7 +1593,12 @@
 
     const internetBasePrice = plan => state.homeType === "house" ? plan.house : plan.mansion;
     const internetOptionCost = plan => state.includeInternetOptions ? (plan.optionCost || 0) : 0;
-    const internetPrice = plan => internetBasePrice(plan) + internetOptionCost(plan);
+    const internetCardDiscountFor = plan => {
+      if (state.cardType === "paid") return plan.cardPaidDiscount || 0;
+      if (state.cardType === "free") return plan.cardFreeDiscount || 0;
+      return 0;
+    };
+    const internetPrice = plan => Math.max(0, internetBasePrice(plan) + internetOptionCost(plan) - internetCardDiscountFor(plan));
 
     const bestMobilePlan = () => filteredPlans()[0] || null;
 
@@ -1526,11 +1611,13 @@
         if (state.discounts.has("electric")) amount += d.electric || 0;
         if (plan.brand === "ドコモ") amount += docomoCardDiscount();
 
-        if (plan.name === "ドコモ MAX") {
+        if (["ドコモ MAX", "ドコモ ポイ活 MAX", "ドコモ ポイ活 20"].includes(plan.name)) {
           if (state.discounts.has("family")) {
             amount += state.docomoLines >= 3 ? 1210 : state.docomoLines >= 2 ? 550 : 0;
           }
+        }
 
+        if (["ドコモ MAX", "ドコモ ポイ活 MAX"].includes(plan.name)) {
           if (state.docomoYears >= 20) {
             amount += 220;
           } else if (state.docomoYears >= 10) {
@@ -1577,6 +1664,7 @@
         if (state.usage <= 1) return 5698;
         if (state.usage <= 3) return 6798;
       }
+      if (plan.name === "ドコモ ポイ活 20" && state.usage > 20) return 9570;
       if (plan.name === "ahamo" && state.usage > 30 + ahamoBonusData()) return 4950;
       if (plan.name === "LINEMOベストプランV" && state.usage <= 10) {
         return state.usage <= 3 ? 990 : 2090;
@@ -1903,6 +1991,7 @@
       sorted.forEach(plan => {
         const basePrice = internetBasePrice(plan);
         const optionCost = internetOptionCost(plan);
+        const cardDiscount = internetCardDiscountFor(plan);
         const netPrice = internetPrice(plan);
         const total = mobileTotal + netPrice;
         const article = document.createElement("article");
@@ -1923,11 +2012,12 @@
           <div class="specs">
             <div class="spec"><span>回線基本料</span><strong>${yen(basePrice)}</strong></div>
             <div class="spec"><span>オプション</span><strong>${state.includeInternetOptions ? plan.requiredOption : "含めない"}</strong></div>
+            <div class="spec"><span>カード割</span><strong>${cardDiscount ? `-${yen(cardDiscount)}` : "-"}</strong></div>
             <div class="spec"><span>スマホ割</span><strong>${plan.setDiscount}</strong></div>
             <div class="spec"><span>スマホ最安と合計</span><strong>${bestMobile ? yen(total) : "-"}</strong></div>
           </div>
           <div class="card-footer">
-            <span class="fit">${optionCost ? `+${yen(optionCost)}` : carrierName(plan.carrier)}</span>
+            <span class="fit">${cardDiscount ? `-${yen(cardDiscount)}` : optionCost ? `+${yen(optionCost)}` : carrierName(plan.carrier)}</span>
             <a class="source-link" href="${plan.source}" target="_blank" rel="noreferrer">公式</a>
           </div>
         `;
