@@ -683,7 +683,7 @@
         <h1>スマホ料金比較ナビ</h1>
         <p class="lead">ドコモ・au・ソフトバンクと、ahamo / povo / UQ mobile / Y!mobile / LINEMOを、使うギガ数と通話条件に合わせてざっくり比較できます。</p>
       </div>
-      <div class="date-pill">公式情報確認日: 2026年4月30日</div>
+      <div class="date-pill">公式情報確認日: 2026年6月3日</div>
     </header>
 
     <section class="controls" aria-label="比較条件">
@@ -996,16 +996,44 @@
       {
         carrier: "softbank",
         brand: "ソフトバンク",
-        name: "メリハリ無制限＋",
+        name: "テイガク無制限",
         data: Infinity,
         dataLabel: "無制限",
-        base: 7425,
+        base: 8008,
         callIncluded: "従量制",
         callFive: 880,
         callUnlimited: 1980,
-        discounts: { family: 1210, internet: 1100, card: 187 },
-        note: "2GB以下は自動割引。2026年7月に料金改定予定。",
-        source: "https://www.softbank.jp/mobile/price_plan/"
+        discounts: { family: 1210, internet: 1100, cardFree: 330, cardPaid: 550 },
+        note: "2026年6月2日開始。PayPay特典より月額の分かりやすさ重視の無制限プラン。",
+        source: "https://www.softbank.jp/mobile/price_plan/data/teigaku-unlimited/"
+      },
+      {
+        carrier: "softbank",
+        brand: "ソフトバンク",
+        name: "ペイトク2",
+        data: Infinity,
+        dataLabel: "無制限",
+        base: 10538,
+        callIncluded: "従量制",
+        callFive: 880,
+        callUnlimited: 1980,
+        discounts: { family: 1210, internet: 1100, cardFree: 330, cardPaid: 550 },
+        note: "2026年6月2日開始。PayPay利用特典込みで考える大容量向け。",
+        source: "https://www.softbank.jp/mobile/price_plan/data/paytoku2/"
+      },
+      {
+        carrier: "softbank",
+        brand: "ソフトバンク",
+        name: "ミニフィット2",
+        data: 5,
+        dataLabel: "〜5GB",
+        base: 6358,
+        callIncluded: "従量制",
+        callFive: 880,
+        callUnlimited: 1980,
+        discounts: { family2: 220, family3: 550, internet: 1100, cardFree: 330, cardPaid: 550 },
+        note: "2026年6月2日開始。2GBまで5,258円、5GBまで6,358円の段階制。",
+        source: "https://www.softbank.jp/mobile/price_plan/data/minifit2/"
       },
       {
         carrier: "softbank",
@@ -1013,12 +1041,12 @@
         name: "シンプル3 M",
         data: 30,
         dataLabel: "30GB",
-        base: 4158,
+        base: 4378,
         callIncluded: "従量制",
         callFive: 880,
         callUnlimited: 1980,
-        discounts: { family: 1100, internet: 1650, card: 330 },
-        note: "Sは5GB、Lは35GB。家族割とおうち割は重複不可。",
+        discounts: { family: 1100, internet: 1650, cardFree: 330, cardPaid: 770 },
+        note: "2026年6月2日改定後料金。家族割とおうち割は重複不可。",
         source: "https://www.ymobile.jp/plan/smartphone/"
       },
       {
@@ -1027,12 +1055,12 @@
         name: "シンプル3 L",
         data: 35,
         dataLabel: "35GB",
-        base: 5258,
+        base: 5478,
         callIncluded: "10分無料",
         callFive: 0,
         callUnlimited: 1100,
-        discounts: { family: 1100, internet: 1650, electric: 1100, card: 330 },
-        note: "35GBと10分通話込み。家族割・おうち割・でんき割は重複不可。",
+        discounts: { family: 1100, internet: 1650, electric: 1100, cardFree: 330, cardPaid: 770 },
+        note: "2026年6月2日改定後料金。35GBと10分通話込み。",
         source: "https://www.ymobile.jp/plan/smartphone/"
       },
       {
@@ -1111,7 +1139,7 @@
         name: "ギガプラン 55GB",
         data: 55,
         dataLabel: "55GB",
-        base: 3900,
+        base: 3300,
         callIncluded: "従量制",
         callFive: 500,
         callUnlimited: 1400,
@@ -1445,6 +1473,13 @@
       return 0;
     };
 
+    const cardDiscountFor = plan => {
+      const d = plan.discounts || {};
+      if (state.cardType === "paid") return d.cardPaid ?? d.card ?? 0;
+      if (state.cardType === "free") return d.cardFree ?? d.card ?? 0;
+      return 0;
+    };
+
     const ahamoBonusData = () => {
       if (state.cardType === "paid") return 5;
       if (state.cardType === "free") return 1;
@@ -1455,6 +1490,16 @@
       if (lines >= 3) return 1210;
       if (lines >= 2) return 660;
       return 0;
+    };
+
+    const softbankFamilyDiscount = plan => {
+      const d = plan.discounts || {};
+      if (plan.name === "ミニフィット2") {
+        if (state.softbankLines >= 3) return d.family3 || 0;
+        if (state.softbankLines >= 2) return d.family2 || 0;
+        return 0;
+      }
+      return tieredFamilyDiscount(state.softbankLines);
     };
 
     const effectiveData = plan => {
@@ -1515,14 +1560,14 @@
           amount += state.softbankLines >= 2 ? (d.family || 0) : 0;
         }
       } else if (plan.carrier === "softbank" && plan.brand === "ソフトバンク") {
-        if (state.discounts.has("family")) amount += tieredFamilyDiscount(state.softbankLines);
+        if (state.discounts.has("family")) amount += softbankFamilyDiscount(plan);
         if (state.discounts.has("internet")) amount += d.internet || 0;
         if (state.discounts.has("electric")) amount += d.electric || 0;
       } else {
         for (const key of state.discounts) amount += d[key] || 0;
       }
 
-      if (state.cardType !== "none") amount += d.card || 0;
+      amount += cardDiscountFor(plan);
       if (state.usage <= 5 && d.lowUse) amount += d.lowUse;
       return amount;
     };
@@ -1542,6 +1587,10 @@
         if (state.usage <= 20) return Math.ceil(6490 / 3);
         if (state.usage <= 30) return 2780;
         if (state.usage <= 100) return Math.ceil(9834 / 3);
+      }
+      if (plan.name === "ミニフィット2") {
+        if (state.usage <= 2) return 5258;
+        return 6358;
       }
       if (plan.name === "Rakuten最強プラン") {
         if (state.usage <= 3) return 1078;
