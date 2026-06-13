@@ -879,7 +879,7 @@
       <a href="https://www.docomo.ne.jp/home_5g/charge/" target="_blank" rel="noreferrer">home 5G</a>,
       <a href="https://www.uqwimax.jp/wimax/plan/gigahodai_plus_s/" target="_blank" rel="noreferrer">UQ WiMAX</a>,
       <a href="https://www.nuro.jp/hikari/price/" target="_blank" rel="noreferrer">NURO 光</a>。
-      おうち割・自宅セット割の必須オプションは代表的な最小構成の目安です。電話サービス、10G対応機器、建物タイプ、受付時期で変わるため、申込前に公式条件を確認してください。
+      おうち割・自宅セット割の必須オプションは代表的な最小構成の目安です。電話サービス、10G対応機器、建物タイプ、受付時期で変わるため、申込前に公式条件を確認してください。ホームルーターの端末代は分割回数、購入窓口、キャンペーン、途中解約時の残債で変わります。
     </footer>
   </main>
 
@@ -1312,15 +1312,15 @@
         carrier: "softbank",
         type: "tenG",
         name: "SoftBank 光 10ギガ",
-        house: 6380,
-        mansion: 6380,
+        house: 6930,
+        mansion: 6930,
         speed: "最大10Gbps",
         construction: "工事あり",
         match: "SoftBank / Y!mobile",
         setDiscount: "おうち割 光セット",
-        requiredOption: "指定オプション 550円/月〜 + 10G機器 550円/月",
-        optionCost: 1100,
-        note: "10Gは基本料金に加えてホームゲートウェイ等の費用も確認。",
+        requiredOption: "おうち割指定オプション 550円/月〜",
+        optionCost: 550,
+        note: "月額利用料金は基本6,380円＋ホームゲートウェイ(S)550円の合算目安。",
         source: "https://www.softbank.jp/internet/sbhikari/price/"
       },
       {
@@ -1329,15 +1329,16 @@
         name: "SoftBank 光＋ 10ギガ",
         house: 6930,
         mansion: 6930,
+        homeTypes: ["house"],
         speed: "最大10Gbps",
         construction: "工事あり",
         match: "SoftBank / Y!mobile",
         setDiscount: "おうち割 光セット / PayPayカード割(B)",
-        requiredOption: "ホームゲートウェイ(S)込み",
-        optionCost: 0,
+        requiredOption: "おうち割指定オプション 550円/月〜",
+        optionCost: 550,
         cardFreeDiscount: 330,
         cardPaidDiscount: 550,
-        note: "2026年6月1日開始。一部エリアの戸建て向けから提供、PayPayカード支払いで割引。",
+        note: "カード割なしの月額利用料金はSoftBank 光 10ギガと同じ6,930円。戸建て向け。",
         source: "https://www.softbank.jp/internet/sbhikariplus/"
       },
       {
@@ -1346,15 +1347,16 @@
         name: "SoftBank 光＋ 2.5ギガ/1ギガ",
         house: 6050,
         mansion: 6050,
+        homeTypes: ["house"],
         speed: "最大2.5Gbps / 1Gbps",
         construction: "工事あり",
         match: "SoftBank / Y!mobile",
         setDiscount: "おうち割 光セット / PayPayカード割(B)",
-        requiredOption: "2.5GはHG(S)、1Gは光BBユニット込み",
-        optionCost: 0,
+        requiredOption: "おうち割指定オプション 550円/月〜",
+        optionCost: 550,
         cardFreeDiscount: 330,
         cardPaidDiscount: 550,
-        note: "2026年6月1日開始。一部エリアの戸建て向け。2.5ギガが新設。",
+        note: "カード割なしの月額利用料金は6,050円。2.5GのHG(S)、1Gの光BBユニット料は月額に含む目安。",
         source: "https://www.softbank.jp/internet/sbhikariplus/"
       },
       {
@@ -1369,6 +1371,10 @@
         setDiscount: "おうち割 光セット",
         requiredOption: "指定オプション不要",
         optionCost: 0,
+        deviceName: "Airターミナル6",
+        devicePrice: 71280,
+        deviceInstallment: "1,485円×48回",
+        deviceSupport: "月月割 -1,485円×48回。24カ月目までは最大にねんサポートもあり。",
         note: "コンセントに挿すだけ。速度は住所や電波状況に左右される。",
         source: "https://www.softbank.jp/internet/air/price/"
       },
@@ -1384,7 +1390,11 @@
         setDiscount: "home 5G セット割",
         requiredOption: "追加必須オプションなし",
         optionCost: 0,
-        note: "工事なしで使える。登録住所以外での利用には注意。",
+        deviceName: "home 5G HR02",
+        devicePrice: 71280,
+        deviceInstallment: "1,980円×36回目安",
+        deviceSupport: "月々サポートで実質0円目安。途中解約時は残債に注意。",
+        note: "工事なしで使える。登録住所以外での利用には注意。端末価格は販売店で変わる場合あり。",
         source: "https://www.docomo.ne.jp/home_5g/charge/"
       },
       {
@@ -1414,7 +1424,11 @@
         setDiscount: "スマホ料金の直接割引は弱め",
         requiredOption: "追加必須オプションなし",
         optionCost: 0,
-        note: "楽天経済圏向け。端末代は別途確認が必要。",
+        deviceName: "Rakuten Turbo 5G",
+        devicePrice: 41580,
+        deviceInstallment: "48回: 初回878円、2回目以降866円",
+        deviceSupport: "製品代金実質0円キャンペーン -867円×48カ月。",
+        note: "楽天経済圏向け。48回払いは楽天カードのみ。",
         source: "https://network.mobile.rakuten.co.jp/internet/turbo/fee/"
       },
       {
@@ -1979,6 +1993,7 @@
       const sorted = internetPlans
         .filter(internetMatchesCarrier)
         .filter(plan => state.internetTypes.has(plan.type))
+        .filter(plan => !plan.homeTypes || plan.homeTypes.includes(state.homeType))
         .sort((a, b) => internetPrice(a) - internetPrice(b));
       const cards = document.querySelector("#internetCards");
       cards.innerHTML = "";
@@ -1994,6 +2009,10 @@
         const cardDiscount = internetCardDiscountFor(plan);
         const netPrice = internetPrice(plan);
         const total = mobileTotal + netPrice;
+        const deviceSpecs = plan.devicePrice ? `
+            <div class="spec"><span>端末代</span><strong>${plan.deviceName} ${yen(plan.devicePrice)}</strong></div>
+            <div class="spec"><span>分割/割引</span><strong>${plan.deviceInstallment}<br>${plan.deviceSupport}</strong></div>
+        ` : "";
         const article = document.createElement("article");
         article.className = "internet-card";
         article.innerHTML = `
@@ -2015,6 +2034,7 @@
             <div class="spec"><span>カード割</span><strong>${cardDiscount ? `-${yen(cardDiscount)}` : "-"}</strong></div>
             <div class="spec"><span>スマホ割</span><strong>${plan.setDiscount}</strong></div>
             <div class="spec"><span>スマホ最安と合計</span><strong>${bestMobile ? yen(total) : "-"}</strong></div>
+            ${deviceSpecs}
           </div>
           <div class="card-footer">
             <span class="fit">${cardDiscount ? `-${yen(cardDiscount)}` : optionCost ? `+${yen(optionCost)}` : carrierName(plan.carrier)}</span>
