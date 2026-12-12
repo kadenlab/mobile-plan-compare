@@ -683,7 +683,7 @@
         <h1>スマホ料金比較ナビ</h1>
         <p class="lead">ドコモ・au・ソフトバンクと、ahamo / povo / UQ mobile / Y!mobile / LINEMOを、使うギガ数と通話条件に合わせてざっくり比較できます。</p>
       </div>
-      <div class="date-pill">公式情報確認日: 2026年6月3日</div>
+      <div class="date-pill">公式情報確認日: 2026年12月12日</div>
     </header>
 
     <section class="controls" aria-label="比較条件">
@@ -859,7 +859,7 @@
       <a href="https://www.docomo.ne.jp/charge/docomo_max/" target="_blank" rel="noreferrer">ドコモ MAX</a>,
       <a href="https://www.docomo.ne.jp/charge/docomo_poikatsu_max/" target="_blank" rel="noreferrer">ドコモ ポイ活 MAX</a>,
       <a href="https://www.docomo.ne.jp/charge/docomo_poikatsu_20/" target="_blank" rel="noreferrer">ドコモ ポイ活 20</a>,
-      <a href="https://www.docomo.ne.jp/charge/docomo_mini/" target="_blank" rel="noreferrer">ドコモ mini</a>,
+      <a href="https://www.docomo.ne.jp/faq/detail?categoryId=12916&faqId=494593" target="_blank" rel="noreferrer">ドコモ mini2</a>,
       <a href="https://ahamo.com/plan/index.html" target="_blank" rel="noreferrer">ahamo</a>,
       <a href="https://www.au.com/mobile/charge/smartphone/plan/auvaluelink/" target="_blank" rel="noreferrer">auバリューリンクプラン</a>,
       <a href="https://www.au.com/mobile/charge/smartphone/plan/auvaluelink-moneyact2/" target="_blank" rel="noreferrer">auマネ活プラン</a>,
@@ -878,7 +878,7 @@
       <a href="https://www.softbank.jp/internet/sbhikariplus/" target="_blank" rel="noreferrer">SoftBank 光＋</a>,
       <a href="https://www.docomo.ne.jp/home_5g/charge/" target="_blank" rel="noreferrer">home 5G</a>,
       <a href="https://www.uqwimax.jp/wimax/plan/gigahodai_plus_s/" target="_blank" rel="noreferrer">UQ WiMAX</a>,
-      <a href="https://www.nuro.jp/hikari/price/" target="_blank" rel="noreferrer">NURO 光</a>。
+      <a href="https://www.nuro.jp/news_release/20260817/" target="_blank" rel="noreferrer">NURO 光</a>。
       おうち割・自宅セット割の必須オプションは代表的な最小構成の目安です。電話サービス、10G対応機器、建物タイプ、受付時期で変わるため、申込前に公式条件を確認してください。ホームルーターの端末代は分割回数、購入窓口、キャンペーン、途中解約時の残債で変わります。
     </footer>
   </main>
@@ -895,8 +895,8 @@
         callIncluded: "家族間無料",
         callFive: 880,
         callUnlimited: 1980,
-        discounts: { family: 1210, internet: 1210, electric: 110, card: 550 },
-        note: "段階制。1GB以下は5,698円、1〜3GBは6,798円。",
+        discounts: { family: 1210, internet: 1210, electric: 110, cardFree: 220, cardPaid: 550 },
+        note: "段階制。1GB以下は5,698円、1〜3GBは6,798円。dカード割は通常220円、ゴールド等550円。長期利用割（10年以上110円、20年以上220円）あり。",
         source: "https://www.docomo.ne.jp/charge/docomo_max/"
       },
       {
@@ -910,7 +910,7 @@
         callFive: 880,
         callUnlimited: 1980,
         discounts: { family: 1210, internet: 1210, electric: 110, cardFree: 220, cardPaid: 550 },
-        note: "d払い/dカード利用でdポイント還元。最大還元込みの実質目安は2,948円〜。",
+        note: "d払い/dカード利用でdポイント還元（還元は請求額の割引ではない）。最大還元込みの実質目安は2,948円〜。2026年12月利用分からポイント進呈条件が変更。長期利用割あり。",
         source: "https://www.docomo.ne.jp/charge/docomo_poikatsu_max/"
       },
       {
@@ -924,49 +924,35 @@
         callFive: 880,
         callUnlimited: 1980,
         discounts: { family: 1210, internet: 1210, electric: 110, cardFree: 220, cardPaid: 550 },
-        note: "20GBまで7,898円、20GB超は9,570円。最大還元込みの実質目安は2,068円〜。",
+        note: "20GBまで7,898円、20GB超は9,570円。最大還元込みの実質目安は2,068円〜（還元は請求額の割引ではない）。2026年12月利用分からポイント進呈条件が変更。",
         source: "https://www.docomo.ne.jp/charge/docomo_poikatsu_20/"
       },
       {
         carrier: "docomo",
         brand: "ドコモ",
-        name: "ドコモ mini 4GB",
-        data: 4,
-        dataLabel: "4GB",
-        base: 2750,
-        callIncluded: "従量制",
+        name: "ドコモ mini2",
+        data: 12,
+        dataLabel: "〜6GB/〜12GB",
+        base: 3278,
+        callIncluded: "家族間無料",
         callFive: 880,
         callUnlimited: 1980,
-        discounts: { internet: 1210, electric: 110, card: 550 },
-        note: "小容量向け。各種割引適用後は880円目安。",
-        source: "https://www.docomo.ne.jp/charge/docomo_mini/"
-      },
-      {
-        carrier: "docomo",
-        brand: "ドコモ",
-        name: "ドコモ mini 10GB",
-        data: 10,
-        dataLabel: "10GB",
-        base: 3850,
-        callIncluded: "従量制",
-        callFive: 880,
-        callUnlimited: 1980,
-        discounts: { internet: 1210, electric: 110, card: 550 },
-        note: "小容量向け。各種割引適用後は1,980円目安。",
-        source: "https://www.docomo.ne.jp/charge/docomo_mini/"
+        discounts: { family: 550, internet: 1210, electric: 110, cardFree: 220, cardPaid: 550 },
+        note: "2026年12月1日開始の後継プラン（旧ドコモ miniは11月30日で新規受付終了）。6GBまで3,278円、6GB超〜12GBは4,598円。みんなドコモ割は2回線以上で550円。割引適用後の最安目安は858円/2,178円。",
+        source: "https://www.docomo.ne.jp/faq/detail?categoryId=12916&faqId=494593"
       },
       {
         carrier: "docomo",
         brand: "ahamo",
         name: "ahamo",
-        data: 30,
-        dataLabel: "30GB",
-        base: 2970,
+        data: 120,
+        dataLabel: "〜40GB〜",
+        base: 3135,
         callIncluded: "5分無料",
         callFive: 0,
         callUnlimited: 1100,
         discounts: {},
-        note: "オンライン中心。大盛り110GBは4,950円。",
+        note: "2026年12月1日から段階制。40GBまで3,135円、60GBまで4,125円、120GBまで5,115円（大盛りオプションは終了）。dカード払いで容量+1GB、ゴールド等+5GB。オンライン中心。",
         source: "https://ahamo.com/plan/index.html"
       },
       {
@@ -994,7 +980,7 @@
         callFive: 880,
         callUnlimited: 1980,
         discounts: { internet: 1100 },
-        note: "au PAY/auじぶん銀行などの条件達成で最大4,700円相当還元。テザリング等は60GBまで。",
+        note: "au PAY/auじぶん銀行などの条件達成で最大4,700円相当還元（還元は請求額の割引ではない）。【期間限定】2026年12月1日からauスマートバリュー スタート割で条件達成時に1年間月1,650円割引。テザリング等は60GBまで。",
         source: "https://www.au.com/mobile/charge/smartphone/plan/auvaluelink-moneyact2/"
       },
       {
@@ -1008,7 +994,7 @@
         callFive: 880,
         callUnlimited: 1980,
         discounts: { family: 550, internet: 1100, electric: 1100, card: 220, lowUse: 1100 },
-        note: "5GB以下は追加割引あり。自宅セット割と家族割は重複不可。",
+        note: "5GB以下の月は追加で1,100円割引。自宅セット割は「ネット＋電話」または「でんき」とのセットで1,100円（でんき単独の別割引ではない）。家族セット割とは重複不可で自宅セット割優先。通話放題ライトは10分以内880円。",
         source: "https://www.uqwimax.jp/mobile/plan/tokutoku2/"
       },
       {
@@ -1022,7 +1008,7 @@
         callFive: 0,
         callUnlimited: 1100,
         discounts: {},
-        note: "10分通話とPontaパス込み。",
+        note: "10分通話とPontaパス込み。【期間限定】UQコミコミおトク割で新規加入者は最大13カ月660円割引の3,168円（au PAYゴールド会員は14カ月目以降も継続）。",
         source: "https://www.uqwimax.jp/mobile/plan/komikomi-pv/"
       },
       {
@@ -1091,8 +1077,8 @@
         callIncluded: "従量制",
         callFive: 880,
         callUnlimited: 1980,
-        discounts: { family: 1100, internet: 1650, cardFree: 330, cardPaid: 770 },
-        note: "2026年6月2日改定後料金。家族割とおうち割は重複不可。",
+        discounts: { family: 1100, internet: 1650, electric: 1100, cardFree: 330, cardPaid: 770 },
+        note: "家族割・おうち割光セット・おうち割でんきセット（1,100円×24カ月の期間限定）は重複不可。【期間限定】超！おトク割1,100円×12カ月（新規等、他割引と併用不可）もあり。",
         source: "https://www.ymobile.jp/plan/smartphone/"
       },
       {
@@ -1106,7 +1092,7 @@
         callFive: 0,
         callUnlimited: 1100,
         discounts: { family: 1100, internet: 1650, electric: 1100, cardFree: 330, cardPaid: 770 },
-        note: "2026年6月2日改定後料金。35GBと10分通話込み。",
+        note: "35GBと10分通話込み。おうち割でんきセットは1,100円×24カ月の期間限定。【期間限定】超！おトク割1,100円×12カ月（新規等、他割引と併用不可）もあり。",
         source: "https://www.ymobile.jp/plan/smartphone/"
       },
       {
@@ -1120,7 +1106,7 @@
         callFive: 0,
         callUnlimited: 1100,
         discounts: {},
-        note: "オンライン専用。ベストプランは3GB 990円/10GB 2,090円。",
+        note: "オンライン専用。ベストプランは3GB 990円/10GB 2,090円。2026年7月以降の新規等は12カ月以内の解約で解除料（ベストプラン990円/V 1,100円）。海外データ月最大7日分が追加料金なし。",
         source: "https://www.linemo.jp/plan/"
       },
       {
@@ -1134,7 +1120,7 @@
         callFive: 0,
         callUnlimited: 0,
         discounts: { family: 110 },
-        note: "3GBまで1,078円、20GBまで2,178円、20GB超は3,278円。",
+        note: "3GBまで1,078円、20GBまで2,178円、20GB超は3,278円。海外ローミング無料データは2026年12月から月10GB。",
         source: "https://network.mobile.rakuten.co.jp/fee/saikyo-plan/"
       },
       {
@@ -1176,7 +1162,21 @@
         callFive: 500,
         callUnlimited: 1400,
         discounts: { family: 100 },
-        note: "ドコモ網/au網を選べる音声SIM。家族割は2回線以上。",
+        note: "ドコモ網/au網を選べる音声SIM。家族割は2回線以上。初期費用は2026年12月申込分から3,850円。",
+        source: "https://www.iijmio.jp/hdc/spec/index.html"
+      },
+      {
+        carrier: "mvno",
+        brand: "IIJmio",
+        name: "ギガプラン 45GB",
+        data: 45,
+        dataLabel: "45GB",
+        base: 3300,
+        callIncluded: "従量制",
+        callFive: 500,
+        callUnlimited: 1400,
+        discounts: { family: 100 },
+        note: "大容量の格安SIM候補。通話定額は別オプション（10分700円もあり）。",
         source: "https://www.iijmio.jp/hdc/spec/index.html"
       },
       {
@@ -1185,7 +1185,7 @@
         name: "ギガプラン 55GB",
         data: 55,
         dataLabel: "55GB",
-        base: 3300,
+        base: 3900,
         callIncluded: "従量制",
         callFive: 500,
         callUnlimited: 1400,
@@ -1275,43 +1275,45 @@
         setDiscount: "auスマートバリュー / 自宅セット割",
         requiredOption: "ひかり電話 770円/月",
         optionCost: 770,
-        note: "提供エリアとマンション設備で料金・速度タイプが変わる。",
+        note: "マンション料金はタイプV・16契約型の値。建物タイプで変わる。2027年1月利用分から一律330円値上げ予定（戸建て1年目5,940円、マンションV16は4,510円）。",
         source: "https://www.au.com/internet/auhikari_1g/charge/zuttogigatoku/"
       },
       {
         carrier: "au",
         type: "tenG",
         name: "auひかり 10ギガ",
-        house: 7018,
-        mansion: 7018,
+        house: 7238,
+        mansion: 7238,
         speed: "最大10Gbps",
         construction: "工事あり",
         match: "au / UQ mobile",
         setDiscount: "auスマートバリュー / 自宅セット割",
         requiredOption: "ひかり電話込み目安",
         optionCost: 0,
-        note: "ホーム向け中心。公式表示はネット＋電話の実質月額目安。",
+        note: "ネット＋電話の1年目の月額。2年目7,128円、3年目以降7,018円。2027年1月から330円値上げ予定。",
         source: "https://www.au.com/internet/auhikari_10-5g/charge/"
       },
       {
         carrier: "softbank",
         type: "fiber",
-        name: "SoftBank 光",
-        house: 5720,
-        mansion: 4180,
+        name: "SoftBank 光＋（NTT回線）1ギガ",
+        house: 6050,
+        mansion: 4510,
         speed: "最大1Gbps",
         construction: "工事あり",
         match: "SoftBank / Y!mobile",
         setDiscount: "おうち割 光セット",
         requiredOption: "指定オプション 550円/月〜",
         optionCost: 550,
-        note: "Y!mobile家族なら割引額が大きく、固定回線との相性が良い。",
+        cardFreeDiscount: 330,
+        cardPaidDiscount: 550,
+        note: "2026年12月1日に330円値上げし「SoftBank 光＋」に名称変更、PayPayカード割対象化。既存契約者は自動更新後から新料金。",
         source: "https://www.softbank.jp/support/faq/view/14908"
       },
       {
         carrier: "softbank",
         type: "tenG",
-        name: "SoftBank 光 10ギガ",
+        name: "SoftBank 光＋（NTT回線）10ギガ",
         house: 6930,
         mansion: 6930,
         speed: "最大10Gbps",
@@ -1320,13 +1322,15 @@
         setDiscount: "おうち割 光セット",
         requiredOption: "おうち割指定オプション 550円/月〜",
         optionCost: 550,
-        note: "月額利用料金は基本6,380円＋ホームゲートウェイ(S)550円の合算目安。",
+        cardFreeDiscount: 330,
+        cardPaidDiscount: 550,
+        note: "月額利用料金は基本6,380円＋ホームゲートウェイ(S)550円の合算目安。2026年12月の値上げ対象外。名称はSoftBank 光＋、PayPayカード割対象。",
         source: "https://www.softbank.jp/internet/sbhikari/price/"
       },
       {
         carrier: "softbank",
         type: "tenG",
-        name: "SoftBank 光＋ 10ギガ",
+        name: "SoftBank 光＋（協業回線）10ギガ",
         house: 6930,
         mansion: 6930,
         homeTypes: ["house"],
@@ -1338,13 +1342,13 @@
         optionCost: 550,
         cardFreeDiscount: 330,
         cardPaidDiscount: 550,
-        note: "カード割なしの月額利用料金はSoftBank 光 10ギガと同じ6,930円。戸建て向け。",
+        note: "ソニー協業回線の戸建て向け。カード割なしの月額利用料金はNTT回線10ギガと同じ6,930円。",
         source: "https://www.softbank.jp/internet/sbhikariplus/"
       },
       {
         carrier: "softbank",
         type: "fiber",
-        name: "SoftBank 光＋ 2.5ギガ/1ギガ",
+        name: "SoftBank 光＋（協業回線）2.5ギガ/1ギガ",
         house: 6050,
         mansion: 6050,
         homeTypes: ["house"],
@@ -1356,26 +1360,28 @@
         optionCost: 550,
         cardFreeDiscount: 330,
         cardPaidDiscount: 550,
-        note: "カード割なしの月額利用料金は6,050円。2.5GのHG(S)、1Gの光BBユニット料は月額に含む目安。",
+        note: "ソニー協業回線の戸建て向け。カード割なしの月額利用料金は6,050円。2.5GのHG(S)、1Gの光BBユニット料は月額に含む目安。",
         source: "https://www.softbank.jp/internet/sbhikariplus/"
       },
       {
         carrier: "softbank",
         type: "router",
         name: "SoftBank Air",
-        house: 5368,
-        mansion: 5368,
+        house: 5698,
+        mansion: 5698,
         speed: "5G/4G",
         construction: "工事不要",
         match: "SoftBank / Y!mobile",
         setDiscount: "おうち割 光セット",
         requiredOption: "指定オプション不要",
         optionCost: 0,
+        cardFreeDiscount: 330,
+        cardPaidDiscount: 550,
         deviceName: "Airターミナル6",
-        devicePrice: 71280,
-        deviceInstallment: "1,485円×48回",
-        deviceSupport: "月月割 -1,485円×48回。24カ月目までは最大にねんサポートもあり。",
-        note: "コンセントに挿すだけ。速度は住所や電波状況に左右される。",
+        devicePrice: 95040,
+        deviceInstallment: "1,980円×48回",
+        deviceSupport: "月月割 -1,980円×48回。24カ月目までは最大にねんサポートもあり。",
+        note: "2026年12月に330円値上げしPayPayカード割対象化（カード払い5,368円、ゴールド5,148円）。端末は2026年7月15日申込分から95,040円。コンセントに挿すだけ。速度は住所や電波状況に左右される。",
         source: "https://www.softbank.jp/internet/air/price/"
       },
       {
@@ -1391,10 +1397,10 @@
         requiredOption: "追加必須オプションなし",
         optionCost: 0,
         deviceName: "home 5G HR02",
-        devicePrice: 71280,
-        deviceInstallment: "1,980円×36回目安",
-        deviceSupport: "月々サポートで実質0円目安。途中解約時は残債に注意。",
-        note: "工事なしで使える。登録住所以外での利用には注意。端末価格は販売店で変わる場合あり。",
+        devicePrice: 73260,
+        deviceInstallment: "48回払い目安",
+        deviceSupport: "月々サポート最大48カ月（初回-1,585円、2〜48カ月目-1,525円）で実質0円。途中解約時は残債に注意。",
+        note: "工事なしで使える。登録住所以外での利用には注意。後継機HR03は2026年11月26日発売（95,040円、月々サポート総額87,120円で実質7,920円）。",
         source: "https://www.docomo.ne.jp/home_5g/charge/"
       },
       {
@@ -1434,18 +1440,18 @@
       {
         carrier: "mvno",
         type: "fiber",
-        name: "NURO 光 2ギガ",
-        house: 5500,
-        mansion: 3850,
+        name: "NURO 光（H）/（M）",
+        house: 5170,
+        mansion: 4180,
         speed: "最大2Gbps",
         construction: "工事あり",
         match: "格安SIM / NUROモバイル",
         compatibleCarriers: ["mvno", "softbank"],
         setDiscount: "SoftBank / Y!mobileのおうち割対象",
-        requiredOption: "NURO 光 でんわ 550円/月目安",
+        requiredOption: "ホームゲートウェイ 550円/月（必須）",
         optionCost: 550,
-        note: "速度重視向き。NURO 光 でんわ利用でソフトバンク系のセット割対象。",
-        source: "https://www.nuro.jp/hikari/phone/sb.html"
+        note: "2026年9月1日にプラン刷新（旧プランは新規受付終了）。戸建て・39戸以下マンションは（H）5,170円、40戸以上マンションは（M）4,180円で、必須ゲートウェイ込みの実質は5,720円/4,730円（3年定期契約）。NURO光でんわ550円でおうち割対象。",
+        source: "https://www.nuro.jp/news_release/20260817/"
       }
     ];
 
@@ -1599,8 +1605,7 @@
     const effectiveData = plan => {
       if (plan.data === Infinity) return Infinity;
       if (plan.name === "ahamo") {
-        const bonus = ahamoBonusData();
-        return state.usage > 30 + bonus ? 110 + bonus : 30 + bonus;
+        return 120 + ahamoBonusData();
       }
       return plan.data;
     };
@@ -1614,7 +1619,11 @@
     };
     const internetPrice = plan => Math.max(0, internetBasePrice(plan) + internetOptionCost(plan) - internetCardDiscountFor(plan));
 
-    const bestMobilePlan = () => filteredPlans()[0] || null;
+    const cheapestOf = list => list.length
+      ? list.reduce((best, plan) => totalFor(plan) < totalFor(best) ? plan : best)
+      : null;
+
+    const bestMobilePlan = () => cheapestOf(filteredPlans());
 
     const maxDiscount = plan => {
       let amount = 0;
@@ -1629,6 +1638,10 @@
           if (state.discounts.has("family")) {
             amount += state.docomoLines >= 3 ? 1210 : state.docomoLines >= 2 ? 550 : 0;
           }
+        }
+
+        if (plan.name === "ドコモ mini2" && state.discounts.has("family")) {
+          amount += state.docomoLines >= 2 ? 550 : 0;
         }
 
         if (["ドコモ MAX", "ドコモ ポイ活 MAX"].includes(plan.name)) {
@@ -1679,7 +1692,13 @@
         if (state.usage <= 3) return 6798;
       }
       if (plan.name === "ドコモ ポイ活 20" && state.usage > 20) return 9570;
-      if (plan.name === "ahamo" && state.usage > 30 + ahamoBonusData()) return 4950;
+      if (plan.name === "ドコモ mini2" && state.usage > 6) return 4598;
+      if (plan.name === "ahamo") {
+        const bonus = ahamoBonusData();
+        if (state.usage > 60 + bonus) return 5115;
+        if (state.usage > 40 + bonus) return 4125;
+        return 3135;
+      }
       if (plan.name === "LINEMOベストプランV" && state.usage <= 10) {
         return state.usage <= 3 ? 990 : 2090;
       }
@@ -1718,6 +1737,7 @@
         if (state.usage <= 25) return 2000;
         if (state.usage <= 35) return 2400;
         if (state.usage <= 45) return 3300;
+        if (state.usage <= 55) return 3900;
       }
       if (plan.name === "合理的みんなのプラン" && state.usage > 20) {
         return 1390 + ((state.usage - 20) * 220);
@@ -1804,7 +1824,11 @@
         quiz.appendChild(row);
       });
 
-      const best = filteredPlans()[0];
+      const storeBrands = ["ドコモ", "au", "ソフトバンク", "UQ mobile", "Y!mobile", "楽天モバイル"];
+      const candidates = state.quiz.support === "need"
+        ? filteredPlans().filter(plan => storeBrands.includes(plan.brand))
+        : filteredPlans();
+      const best = cheapestOf(candidates);
       const result = document.querySelector("#quizResult");
       if (!best) {
         result.innerHTML = `<h3>候補なし</h3><p>条件を少し広げると候補が出ます。会社や比較対象を戻してみてください。</p>`;
@@ -1814,7 +1838,8 @@
       const reason = [
         state.quiz.data === "unlimited" ? "大容量重視" : state.quiz.data === "light" ? "小容量重視" : "標準的なデータ量",
         state.quiz.call === "unlimited" ? "かけ放題込みで比較" : state.quiz.call === "five" ? "短め通話込みで比較" : "通話少なめ想定",
-        state.quiz.bundle === "bundle" ? "家族/ネット割を反映" : "単体料金を重視"
+        state.quiz.bundle === "bundle" ? "家族/ネット割を反映" : "単体料金を重視",
+        state.quiz.support === "need" ? "店舗サポートのあるブランドから選定" : state.quiz.support === "online" ? "オンライン専用も含めて選定" : "サポート形態は問わず選定"
       ].join("・");
 
       result.innerHTML = `
@@ -1903,7 +1928,7 @@
     }
 
     function renderSummary(list) {
-      const best = list[0];
+      const best = cheapestOf(list);
       const average = list.length
         ? Math.round(list.reduce((sum, plan) => sum + totalFor(plan), 0) / list.length)
         : 0;
@@ -1953,7 +1978,7 @@
             <div class="spec"><span>年間目安</span><strong>${yen(total * 12)}</strong></div>
           </div>
           <div class="card-footer">
-            <span class="fit${plan.data !== Infinity && plan.data < state.usage ? " warn" : ""}">${fitLabel}</span>
+            <span class="fit${dataCap !== Infinity && dataCap < state.usage ? " warn" : ""}">${fitLabel}</span>
             <a class="source-link" href="${plan.source}" target="_blank" rel="noreferrer">公式</a>
           </div>
         `;
