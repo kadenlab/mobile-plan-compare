@@ -1098,6 +1098,20 @@
       {
         carrier: "softbank",
         brand: "LINEMO",
+        name: "LINEMOベストプラン",
+        data: 10,
+        dataLabel: "10GB（段階制）",
+        base: 2090,
+        callIncluded: "従量制",
+        callFive: 550,
+        callUnlimited: 1650,
+        discounts: {},
+        note: "オンライン専用。3GBまで990円、10GBまで2,090円の段階制。2026年7月以降の新規等は12カ月以内の解約で解除料990円。海外データ月最大7日分が追加料金なし。",
+        source: "https://www.linemo.jp/plan/"
+      },
+      {
+        carrier: "softbank",
+        brand: "LINEMO",
         name: "LINEMOベストプランV",
         data: 30,
         dataLabel: "30GB",
@@ -1106,7 +1120,7 @@
         callFive: 0,
         callUnlimited: 1100,
         discounts: {},
-        note: "オンライン専用。ベストプランは3GB 990円/10GB 2,090円。2026年7月以降の新規等は12カ月以内の解約で解除料（ベストプラン990円/V 1,100円）。海外データ月最大7日分が追加料金なし。",
+        note: "オンライン専用。30GBで5分通話込み。2026年7月以降の新規等は12カ月以内の解約で解除料1,100円。海外データ月最大7日分が追加料金なし。",
         source: "https://www.linemo.jp/plan/"
       },
       {
@@ -1699,7 +1713,7 @@
         if (state.usage > 40 + bonus) return 4125;
         return 3135;
       }
-      if (plan.name === "LINEMOベストプランV" && state.usage <= 10) {
+      if (plan.name === "LINEMOベストプラン" && state.usage <= 10) {
         return state.usage <= 3 ? 990 : 2090;
       }
       if (plan.name === "povo 30GB") {
