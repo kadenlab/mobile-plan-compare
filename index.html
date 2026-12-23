@@ -683,7 +683,7 @@
         <h1>スマホ料金比較ナビ</h1>
         <p class="lead">ドコモ・au・ソフトバンクと、ahamo / povo / UQ mobile / Y!mobile / LINEMOを、使うギガ数と通話条件に合わせてざっくり比較できます。</p>
       </div>
-      <div class="date-pill">公式情報確認日: 2026年12月12日</div>
+      <div class="date-pill">公式情報確認日: 2026年12月23日（auひかり）</div>
     </header>
 
     <section class="controls" aria-label="比較条件">
@@ -1280,31 +1280,35 @@
       {
         carrier: "au",
         type: "fiber",
-        name: "auひかり",
+        name: "auひかり ホーム1ギガ／マンション タイプV16",
         house: 5610,
         mansion: 4180,
-        speed: "最大1Gbps",
+        priceRevision2027: 330,
+        speedHouse: "最大1Gbps",
+        speedMansion: "最大100Mbps（タイプV）",
         construction: "工事あり",
         match: "au / UQ mobile",
         setDiscount: "auスマートバリュー / 自宅セット割",
         requiredOption: "ひかり電話 770円/月",
         optionCost: 770,
-        note: "マンション料金はタイプV・16契約型の値。建物タイプで変わる。2027年1月利用分から一律330円値上げ予定（戸建て1年目5,940円、マンションV16は4,510円）。",
+        note: "戸建てはホーム1ギガ（ずっとギガ得プラン1年目、ネットのみ）。マンション料金はタイプV・16契約型（最大100Mbps、建物タイプで変わる）。表示額は閲覧日で自動切替：2026年12月利用分まで戸建て5,610円／マンション4,180円、2027年1月利用分から330円値上げで戸建て5,940円／マンション4,510円（いずれも税込・au one net、口座振替・クレジットカード割引適用時）。",
         source: "https://www.au.com/internet/auhikari_1g/charge/zuttogigatoku/"
       },
       {
         carrier: "au",
         type: "tenG",
-        name: "auひかり 10ギガ",
+        name: "auひかり ホーム10ギガ",
         house: 7238,
         mansion: 7238,
+        homeTypes: ["house"],
+        priceRevision2027: 330,
         speed: "最大10Gbps",
         construction: "工事あり",
         match: "au / UQ mobile",
         setDiscount: "auスマートバリュー / 自宅セット割",
-        requiredOption: "ひかり電話込み目安",
+        requiredOption: "ひかり電話込み（ネット＋電話）",
         optionCost: 0,
-        note: "ネット＋電話の1年目の月額。2年目7,128円、3年目以降7,018円。2027年1月から330円値上げ予定。",
+        note: "戸建て向け「ホーム10ギガ」。提供エリアは東京都・神奈川県・埼玉県・千葉県の一部のみ（マンション向けではない）。ネット＋電話の1年目の月額で、表示額は閲覧日で自動切替：2026年12月利用分まで7,238円、2027年1月利用分から330円値上げで7,568円（2年目・3年目以降も各330円増）。税込・au one net。",
         source: "https://www.au.com/internet/auhikari_10-5g/charge/"
       },
       {
@@ -1624,7 +1628,15 @@
       return plan.data;
     };
 
-    const internetBasePrice = plan => state.homeType === "house" ? plan.house : plan.mansion;
+    // auひかり料金改定: 2027年1月利用分から対象プラン月額+330円（KDDI発表）。
+    // 12月中に1月料金へ置換すると現行料金が誤りになるため、閲覧日で自動切替する。
+    const AU_HIKARI_REVISION_DATE = new Date(2027, 0, 1);
+    const priceRevisionFor = (plan, date = new Date()) =>
+      plan.priceRevision2027 && date >= AU_HIKARI_REVISION_DATE ? plan.priceRevision2027 : 0;
+    const internetBasePrice = (plan, date = new Date()) =>
+      (state.homeType === "house" ? plan.house : plan.mansion) + priceRevisionFor(plan, date);
+    const internetSpeed = plan =>
+      (state.homeType === "house" ? plan.speedHouse : plan.speedMansion) || plan.speed;
     const internetOptionCost = plan => state.includeInternetOptions ? (plan.optionCost || 0) : 0;
     const internetCardDiscountFor = plan => {
       if (state.cardType === "paid") return plan.cardPaidDiscount || 0;
@@ -2062,7 +2074,7 @@
           </div>
           <div class="price">${yen(netPrice).replace("￥", "")}<small>円/月</small></div>
           <div class="internet-tags">
-            <span class="tag">${plan.speed}</span>
+            <span class="tag">${internetSpeed(plan)}</span>
             <span class="tag">${plan.construction}</span>
             <span class="tag">${state.homeType === "house" ? "戸建て" : "マンション"}</span>
           </div>
